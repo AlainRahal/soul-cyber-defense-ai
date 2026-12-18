@@ -1,0 +1,23 @@
+{
+  "name": "soul-cyber-defense-ai",
+  "version": "1.0.0",
+  "description": "SouL Cyber Defense AI: Defensive prompt-injection detector, sanitized auth-anomaly triager, and Zero-Trust AI policy auditor.",
+  "type": "module",
+  "main": "src/defense.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "cybersecurity",
+    "ai-security",
+    "prompt-injection",
+    "defensive-security",
+    "zero-trust",
+    "nodejs"
+  ],
+  "author": "Alain Rahal",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
