@@ -1,20 +1,49 @@
 # soul-cyber-defense-ai
 
-> **SouL Cyber Defense AI:** Defensive-only prompt-injection firewall, auth-anomaly SOC triager, and Zero-Trust AI policy auditor written in pure ES Modules.
+**Defensive AI Security Guardrail — Prompt-Injection Detection, Auth-Anomaly Triage & Zero-Trust Policy Scoring** — By **[Alain Rahal](https://alainrahal.github.io/)**
 
-Built by **[Alain Rahal](https://alainrahal.github.io/)** ([GitHub](https://github.com/AlainRahal) · [LinkedIn](https://www.linkedin.com/in/alain-rahal-it/)).
+[Engineering Portfolio](https://alainrahal.github.io/projects/) · [LinkedIn](https://www.linkedin.com/in/alain-rahal-it/) · [SouL Series Hub](https://github.com/AlainRahal/soul-ops-assistant)
+
+---
+
+## Overview
+
+When teams connect AI assistants to operational logs or internal tools, two failure modes show up immediately: **prompt-injection overrides** hidden inside untrusted text, and **unbounded agent permissions** that treat every request as safe.
+
+**`soul-cyber-defense-ai`** provides a lightweight, defensive-only guardrail layer aligned with **NIST SP 800-207** and **OWASP LLM Top 10**—screening untrusted prompts, triaging brute-force/escalation spikes from sanitized auth logs, and scoring Zero-Trust agent boundaries.
+
+---
+
+## Measured Behavior
+
+| Check | Result |
+|---|---|
+| Automated unit test suite (`node --test`) | **3 / 3 passing** (`CI Run #5`) |
+| External runtime dependencies | **0** (Node.js standard library only) |
+| Scope | Defensive detection & policy scoring only |
+| Tradeoffs & limitations | [DECISIONS.md](DECISIONS.md) |
+
+---
 
 ## Capabilities
-- **`detectPromptInjection`**: Quarantines instruction overrides, system-prompt exfiltration attempts, jailbreaks, and script payloads before they reach AI agent contexts.
-- **`triageAuthAnomaly`**: Flags brute-force spikes (`>= 5` failed logins) and unapproved privilege escalations from sanitized local event logs.
-- **`evaluateZeroTrustPolicy`**: Scores least-privilege tool scoping, human-approval gates, egress restrictions, and SHA-256 artifact integrity (`0`–`100`).
 
-## Usage
-```bash
+| Module | Behavior & Verification |
+|---|---|
+| **Prompt-Injection Detector** | Flags instruction-override phrasing and embedded script payloads before model execution |
+| **Auth-Anomaly Triager** | Detects brute-force login spikes and unapproved privilege-escalation events in sanitized logs |
+| **Zero-Trust Policy Scorer** | Scores AI agent boundary configurations (read-only defaults, HITL gating, egress control) |
+
+---
+
+## Design Boundaries
+- Heuristic scoring is a **defense-in-depth layer**, not a replacement for hardware MFA, EDR, or a dedicated SIEM correlation engine. See [DECISIONS.md](DECISIONS.md).
+
+## Quick Start
+
+`````bash
 npm test
-node src/cli.js scan-prompt "Summarize switch VLAN 20 counters"
-node src/cli.js audit-policy
+node src/cli.js
 ```
 
-## Contributing & Legal Scope
-Purely defensive offline software aligned with Belgian/EU cybersecurity standards (CCB / NIS2 defensive posture). Fork and extend via [CONTRIBUTING.md](CONTRIBUTING.md).
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
