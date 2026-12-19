@@ -35,3 +35,14 @@ test('evaluateZeroTrustPolicy scores strict AI agent boundaries at 100', () => {
   assert.equal(pass.score, 100);
   assert.equal(pass.compliant, true);
 });
+
+
+test('triageAuthAnomaly ignores benign login traffic and approved privilege escalations', () => {
+  const events = [
+    { actor: 'operator-1', status: 'success' },
+    { actor: 'operator-1', status: 'failed' },
+    { actor: 'operator-2', action: 'privilege_escalation', approved: true }
+  ];
+  const res = triageAuthAnomaly(events);
+  assert.equal(res.alertCount, 0);
+});
